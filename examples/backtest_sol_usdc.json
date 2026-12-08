@@ -1,0 +1,144 @@
+{
+  "pool": {
+    "name": "SOL / USDC",
+    "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+    "state": "liquid \u2014 reserve $14,159,640 and 24h volume $90,607,609 at pull time (8 Dec 2026)"
+  },
+  "assumptions": {
+    "data_source": "CoinGecko Onchain API (Analyst plan), OHLCV endpoint, Solana network",
+    "attribution": "Data: CoinGecko API",
+    "timeframe": "day",
+    "data_range_utc": [
+      "2026-05-01",
+      "2026-12-08"
+    ],
+    "candles": 222,
+    "calendar_days_in_range": 222,
+    "gap_candles_missing": 0,
+    "gaps_filled": false,
+    "strategy": "SMA crossover 20/50: long while fast SMA > slow SMA on closes, else cash",
+    "execution": "Signal from close of day t executes at open of day t+1 (no look-ahead)",
+    "fee_pct_per_trade": 0.25,
+    "slippage_pct_per_trade": 0.1,
+    "starting_capital_usd": 10000.0,
+    "open_position_at_end": "Valued at last close with no exit cost, for strategy and benchmark alike",
+    "disclaimer": "Backtest on historical data. Not a profit promise; past pool behaviour does not predict future returns."
+  },
+  "strategy_ma_crossover": {
+    "final_equity_usd": 10218.63,
+    "total_return_pct": 2.19,
+    "max_drawdown_pct": 16.51,
+    "trades": 4,
+    "round_trips_closed": 2,
+    "win_rate_pct": 50.0,
+    "exposure_pct_of_days": 40.1
+  },
+  "benchmark_buy_and_hold": {
+    "final_equity_usd": 7135.74,
+    "total_return_pct": -28.64,
+    "max_drawdown_pct": 53.83,
+    "trades": 1,
+    "round_trips_closed": 0,
+    "win_rate_pct": null,
+    "exposure_pct_of_days": 100.0
+  },
+  "strategy_trades": [
+    {
+      "ts": 1783641600,
+      "side": "buy",
+      "price": 78.14796131,
+      "units": 127.64328304304085,
+      "fee_paid": 24.9377,
+      "date_utc": "2026-07-10"
+    },
+    {
+      "ts": 1785888000,
+      "side": "sell",
+      "price": 73.52688433,
+      "units": 127.64328304304085,
+      "fee_paid": 23.463,
+      "date_utc": "2026-08-05"
+    },
+    {
+      "ts": 1787356800,
+      "side": "buy",
+      "price": 93.43904332,
+      "units": 99.94113311146522,
+      "fee_paid": 23.346,
+      "date_utc": "2026-08-22"
+    },
+    {
+      "ts": 1792800000,
+      "side": "sell",
+      "price": 102.50277732,
+      "units": 99.94113311146522,
+      "fee_paid": 25.6106,
+      "date_utc": "2026-10-24"
+    }
+  ],
+  "parameter_sensitivity": {
+    "note": "All SMA fast/slow combinations tried, same fees/slippage/capital as the main run. No combination is hidden; the default 20/50 is one row among equals.",
+    "combinations": [
+      {
+        "fast": 10,
+        "slow": 30,
+        "final_equity_usd": 14506.06,
+        "total_return_pct": 45.06,
+        "max_drawdown_pct": 13.91,
+        "trades": 4,
+        "round_trips_closed": 2,
+        "benchmark_return_pct": -28.64
+      },
+      {
+        "fast": 10,
+        "slow": 50,
+        "final_equity_usd": 10773.87,
+        "total_return_pct": 7.74,
+        "max_drawdown_pct": 14.91,
+        "trades": 4,
+        "round_trips_closed": 2,
+        "benchmark_return_pct": -28.64
+      },
+      {
+        "fast": 20,
+        "slow": 50,
+        "final_equity_usd": 10218.63,
+        "total_return_pct": 2.19,
+        "max_drawdown_pct": 16.51,
+        "trades": 4,
+        "round_trips_closed": 2,
+        "benchmark_return_pct": -28.64
+      },
+      {
+        "fast": 20,
+        "slow": 100,
+        "final_equity_usd": 9566.33,
+        "total_return_pct": -4.34,
+        "max_drawdown_pct": 27.27,
+        "trades": 2,
+        "round_trips_closed": 1,
+        "benchmark_return_pct": -28.64
+      },
+      {
+        "fast": 30,
+        "slow": 100,
+        "final_equity_usd": 9178.98,
+        "total_return_pct": -8.21,
+        "max_drawdown_pct": 29.5,
+        "trades": 2,
+        "round_trips_closed": 1,
+        "benchmark_return_pct": -28.64
+      },
+      {
+        "fast": 50,
+        "slow": 100,
+        "final_equity_usd": 8580.12,
+        "total_return_pct": -14.2,
+        "max_drawdown_pct": 42.7,
+        "trades": 2,
+        "round_trips_closed": 1,
+        "benchmark_return_pct": -28.64
+      }
+    ]
+  }
+}
