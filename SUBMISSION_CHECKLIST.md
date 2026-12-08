@@ -35,7 +35,7 @@ they really exist — never before.
 | Unit tests passing | DONE | `pytest -q` → 10 passed (6 engine/data + 4 fetch/sweep), verified 8 Dec 2026. |
 | Screenshots / GIFs (2–4) | DONE | 4 PNGs in `assets/`, rendered 8 Dec 2026 from the real example reports: `backtest-sol-usdc.png`, `backtest-pengu-dead.png`, `sensitivity-sol-usdc.png`, `batch-run.png`. Embedded in README Demo section. All numbers read from the report JSONs at render time. |
 | Demo video ≤ 3 minutes | DONE | https://youtu.be/EYFcrAxMdwU — uploaded by Sem to YouTube 8 Dec 2026, verified publicly accessible (title and description checked); video built by Arum from the real reports (2:04), frames checked against the example JSONs. |
-| Public GitHub repo | TODO-SEM | Sem creates it under SeemVakFir with the main agent, then the repo URL goes into the form and the README (live/demo link). |
+| Public GitHub repo | DONE | https://github.com/SeemVakFir/longtail-backtester — public, 34 files, created 8 Dec 2026, HEAD a51b696 verified. |
 | README — Setup section + `.env.example` | DONE | Setup section in README.md; `.env.example` in project root (placeholder only). |
 | README — "How CoinGecko API is used" section | DONE | Present in README.md with endpoint table (pools lookup, megafilter for dead pools, OHLCV + paging). |
 | README — "How Solana is used" section | DONE | Present in README.md — all markets are Solana DEX pools (Orca SOL/USDC + dead Orca PENGU/USDC in the sample set). |
